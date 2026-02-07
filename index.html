@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAC ESA Study Guide | UE20CS937</title>
+<style>
+  :root {
+    --bg: #fafaf9;
+    --text: #1c1917;
+    --heading: #0c0a09;
+    --accent: #7c3aed;
+    --accent-light: #ede9fe;
+    --border: #e7e5e4;
+    --card-bg: #ffffff;
+    --muted: #78716c;
+    --success: #16a34a;
+    --warn: #d97706;
+    --info: #2563eb;
+    --code-bg: #f5f5f4;
+    --sidebar-bg: #1e1b4b;
+    --sidebar-text: #e0e7ff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    font-size: 17px;
+  }
+
+  body {
+    font-family: 'Georgia', 'Times New Roman', serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    display: flex;
+  }
+
+  /* --- Sidebar TOC --- */
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 300px;
+    height: 100vh;
+    background: var(--sidebar-bg);
+    color: var(--sidebar-text);
+    overflow-y: auto;
+    padding: 2rem 1.25rem;
+    z-index: 100;
+    transition: transform 0.3s ease;
+  }
+
+  .sidebar h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: #a5b4fc;
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid rgba(165,180,252,0.2);
+  }
+
+  .sidebar ul {
+    list-style: none;
+  }
+
+  .sidebar > ul > li {
+    margin-bottom: 0.25rem;
+  }
+
+  .sidebar a {
+    display: block;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.85rem;
+    padding: 0.4rem 0.75rem;
+    border-radius: 6px;
+    transition: all 0.2s;
+    line-height: 1.4;
+  }
+
+  .sidebar a:hover {
+    background: rgba(165,180,252,0.15);
+    color: #fff;
+  }
+
+  .sidebar .section-label {
+    font-weight: 700;
+    font-size: 0.8rem;
+    color: #c4b5fd;
+    margin-top: 1.25rem;
+    margin-bottom: 0.35rem;
+    padding-left: 0.75rem;
+  }
+
+  .sidebar .sub-items {
+    padding-left: 1rem;
+  }
+
+  .sidebar .sub-items a {
+    font-size: 0.8rem;
+    color: #c7d2fe;
+    padding: 0.25rem 0.75rem;
+  }
+
+  /* --- Main Content --- */
+  .main {
+    margin-left: 300px;
+    max-width: 800px;
+    padding: 3rem 3rem 6rem 3rem;
+    margin-right: auto;
+  }
+
+  /* --- Typography --- */
+  h1 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--heading);
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.5px;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    padding-bottom: 2rem;
+    border-bottom: 2px solid var(--border);
+  }
+
+  h2 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--accent);
+    margin-top: 4rem;
+    margin-bottom: 1.5rem;
+    padding-top: 2rem;
+    border-top: 3px solid var(--accent-light);
+    letter-spacing: -0.3px;
+  }
+
+  h2:first-of-type {
+    border-top: none;
+    padding-top: 0;
+    margin-top: 2rem;
+  }
+
+  h3 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--heading);
+    margin-top: 2.5rem;
+    margin-bottom: 1rem;
+  }
+
+  h4 {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: #44403c;
+    margin-top: 1.75rem;
+    margin-bottom: 0.75rem;
+  }
+
+  p {
+    margin-bottom: 1.25rem;
+  }
+
+  strong {
+    color: var(--heading);
+    font-weight: 700;
+  }
+
+  em {
+    font-style: italic;
+  }
+
+  /* --- Lists --- */
+  ul, ol {
+    margin-bottom: 1.25rem;
+    padding-left: 1.5rem;
+  }
+
+  li {
+    margin-bottom: 0.5rem;
+  }
+
+  li > ul, li > ol {
+    margin-top: 0.4rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* --- Blockquotes --- */
+  blockquote {
+    border-left: 4px solid var(--accent);
+    background: var(--accent-light);
+    padding: 1rem 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    color: #3b0764;
+  }
+
+  blockquote p {
+    margin-bottom: 0;
+  }
+
+  /* --- Tables --- */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1.5rem 0;
+    font-size: 0.92rem;
+    line-height: 1.6;
+  }
+
+  thead {
+    background: var(--accent);
+    color: white;
+  }
+
+  th {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 600;
+    padding: 0.75rem 1rem;
+    text-align: left;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  td {
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  tbody tr:hover {
+    background: #faf5ff;
+  }
+
+  /* --- Cards / Callouts --- */
+  .callout {
+    border-radius: 10px;
+    padding: 1.25rem 1.5rem;
+    margin: 1.5rem 0;
+    font-size: 0.95rem;
+  }
+
+  .callout-exam {
+    background: #fef3c7;
+    border-left: 4px solid var(--warn);
+  }
+
+  .callout-exam::before {
+    content: "EXAM TIP";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--warn);
+    margin-bottom: 0.5rem;
+  }
+
+  .callout-key {
+    background: #ecfdf5;
+    border-left: 4px solid var(--success);
+  }
+
+  .callout-key::before {
+    content: "KEY POINT";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--success);
+    margin-bottom: 0.5rem;
+  }
+
+  .callout-def {
+    background: #eff6ff;
+    border-left: 4px solid var(--info);
+  }
+
+  .callout-def::before {
+    content: "DEFINITION";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.7rem;
+    letter-spacing: 1.5px;
+    color: var(--info);
+    margin-bottom: 0.5rem;
+  }
+
+  /* --- Section Divider --- */
+  .section-divider {
+    text-align: center;
+    margin: 4rem 0;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .section-divider::before,
+  .section-divider::after {
+    content: '';
+    display: inline-block;
+    width: 60px;
+    height: 1px;
+    background: var(--border);
+    vertical-align: middle;
+    margin: 0 1rem;
+  }
+
+  /* --- Bad/Good Examples --- */
+  .example-bad {
+    background: #fef2f2;
+    border-left: 4px solid #ef4444;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .example-bad::before {
+    content: "BAD EXAMPLE";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: #ef4444;
+    margin-bottom: 0.3rem;
+  }
+
+  .example-good {
+    background: #f0fdf4;
+    border-left: 4px solid #22c55e;
+    padding: 1rem 1.5rem;
+    margin: 1rem 0;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .example-good::before {
+    content: "GOOD EXAMPLE";
+    display: block;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+    color: #22c55e;
+    margin-bottom: 0.3rem;
+  }
+
+  /* --- Paper Header (Model Answers) --- */
+  .paper-header {
+    background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+    color: white;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+    margin: 2.5rem 0 1.5rem 0;
+  }
+
+  .paper-header h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.15rem;
+  }
+
+  .paper-header p {
+    color: #c4b5fd;
+    margin: 0.25rem 0 0 0;
+    font-size: 0.9rem;
+  }
+
+  /* --- Mobile --- */
+  .menu-toggle {
+    display: none;
+    position: fixed;
+    top: 1rem;
+    left: 1rem;
+    z-index: 200;
+    background: var(--accent);
+    color: white;
+    border: none;
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    font-size: 1.3rem;
+    cursor: pointer;
+  }
+
+  @media (max-width: 960px) {
+    .sidebar {
+      transform: translateX(-100%);
+    }
+
+    .sidebar.open {
+      transform: translateX(0);
+    }
+
+    .menu-toggle {
+      display: block;
+    }
+
+    .main {
+      margin-left: 0;
+      padding: 2rem 1.5rem 4rem 1.5rem;
+    }
+
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.4rem; }
+    h3 { font-size: 1.15rem; }
+
+    table { font-size: 0.82rem; }
+    th, td { padding: 0.5rem 0.6rem; }
+  }
+
+  /* --- Print --- */
+  @media print {
+    .sidebar, .menu-toggle { display: none; }
+    .main { margin-left: 0; max-width: 100%; }
+    h2 { break-before: page; }
+  }
+
+  /* --- Scrollbar --- */
+  .sidebar::-webkit-scrollbar { width: 6px; }
+  .sidebar::-webkit-scrollbar-track { background: transparent; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(165,180,252,0.3); border-radius: 3px; }
+
+  /* back to top */
+  .back-to-top {
+    position: fixed;
+    bottom: 2rem;
+    right: 2rem;
+    background: var(--accent);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 12px rgba(124,58,237,0.3);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .back-to-top.visible { opacity: 1; }
+</style>
+</head>
+<body>
+
+<button class="menu-toggle" onclick="document.querySelector('.sidebar').classList.toggle('open')">&#9776;</button>
+
+<nav class="sidebar">
+  <h2>Table of Contents</h2>
+  <ul>
+    <li><a href="#top">Introduction</a></li>
+
+    <li class="section-label">Section 1 &mdash; Communication</li>
+    <li class="sub-items">
+      <a href="#s1-wiifm">1.1 WIIFM &amp; Curse of Knowledge</a>
+      <a href="#s1-adisas">1.2 ADISAS Framework</a>
+      <a href="#s1-analogy">1.3 Analogy &mdash; Four Types</a>
+      <a href="#s1-story">1.4 Story &mdash; Two Formats</a>
+      <a href="#s1-write">1.5 Write Fast, Edit Slow</a>
+      <a href="#s1-svo">1.6 SVO &amp; Writing Clarity</a>
+      <a href="#s1-ethics-comm">1.7 Ethics &amp; Communication</a>
+      <a href="#s1-bizcase">1.8 Business Case Writing</a>
+    </li>
+
+    <li class="section-label">Section 2 &mdash; RM Fundamentals</li>
+    <li class="sub-items">
+      <a href="#s2-meaning">2.1 Meaning of Research</a>
+      <a href="#s2-objectives">2.2 Objectives of Research</a>
+      <a href="#s2-motivation">2.3 Motivation in Research</a>
+      <a href="#s2-characteristics">2.4 Characteristics of Research</a>
+      <a href="#s2-types">2.5 Types of Research</a>
+      <a href="#s2-approaches">2.6 Research Approaches</a>
+      <a href="#s2-significance">2.7 Significance of Research</a>
+      <a href="#s2-methods-vs-methodology">2.8 Methods vs. Methodology</a>
+      <a href="#s2-criteria">2.9 Criteria of Good Research</a>
+    </li>
+
+    <li class="section-label">Section 3 &mdash; Research Process</li>
+    <li class="sub-items">
+      <a href="#s3-steps">3.1 Steps in Research Process</a>
+      <a href="#s3-hypothesis">3.2 Research Hypothesis</a>
+      <a href="#s3-design">3.3 Research Design</a>
+      <a href="#s3-data-collection">3.4 Data Collection</a>
+      <a href="#s3-data-analysis">3.5 Data Analysis</a>
+      <a href="#s3-generalization">3.6 Generalization &amp; Interpretation</a>
+      <a href="#s3-sample-size">3.7 Sample Size, Power &amp; Errors</a>
+      <a href="#s3-consent">3.8 Informed Consent</a>
+    </li>
+
+    <li class="section-label">Section 4 &mdash; Thesis &amp; Ethics</li>
+    <li class="sub-items">
+      <a href="#s4-abstract">4.1 Abstract Writing</a>
+      <a href="#s4-intro">4.2 Introduction</a>
+      <a href="#s4-litsurvey">4.3 Literature Survey</a>
+      <a href="#s4-methods">4.4 Materials &amp; Methods</a>
+      <a href="#s4-results">4.5 Results, Discussion &amp; Conclusion</a>
+      <a href="#s4-references">4.6 Appendix &amp; References</a>
+      <a href="#s4-proposal">4.7 Research Proposal</a>
+      <a href="#s4-journal">4.8 Choice of Journal</a>
+      <a href="#s4-confvsjournal">4.9 Conference vs. Journal</a>
+      <a href="#s4-pubethics">4.10 Publication Ethics</a>
+    </li>
+
+    <li class="section-label">Section 5 &mdash; Model Answers</li>
+    <li class="sub-items">
+      <a href="#s5-mar22">5.1 March 2022 Paper</a>
+      <a href="#s5-may25">5.2 May 2025 Paper</a>
+      <a href="#s5-jun25">5.3 June 2025 Paper</a>
+    </li>
+
+    <li class="section-label">Quick Reference</li>
+    <li class="sub-items">
+      <a href="#quickref">Quick Reference Table</a>
+    </li>
+  </ul>
+</nav>
+
+<main class="main" id="top">
+
+<h1>Business Analysis &amp; Communication</h1>
+<p class="subtitle">Comprehensive ESA Study Guide &mdash; UE20CS937<br>PES University &bull; M.Tech Data Science &amp; Machine Learning</p>
+
+<!-- ============================================================ -->
+<!-- SECTION 1: BUSINESS COMMUNICATION -->
+<!-- ============================================================ -->
+
+<h2 id="s1-wiifm">1. Explaining Technical Concepts: WIIFM &amp; the Curse of Knowledge</h2>
+
+<h3>1.1 The Core Principle: WIIFM (What's In It For Me?)</h3>
+
+<p>The single most important principle when communicating a technical concept to a non-technical audience is <strong>WIIFM &mdash; What's In It For Me?</strong> Every audience member, whether they are a CEO, a business manager, or a client, is fundamentally asking one question: <em>"Why should I care?"</em> If your communication does not answer that question within the first few seconds, you have already lost them.</p>
+
+<p>When you present a technical idea, you must lead with the <strong>business impact</strong>, not the technical method. The business impact almost always falls into one of two categories:</p>
+
+<ol>
+<li><strong>Increase Revenue</strong> &mdash; Will this idea help the company make more money?</li>
+<li><strong>Reduce Cost</strong> &mdash; Will this idea help the company save money?</li>
+</ol>
+
+<p>Start with whichever of these two is most relevant. Do not start with how the technology works. Do not start with the methodology. Start with the outcome that matters to the audience.</p>
+
+<h3>1.2 The Curse of Knowledge</h3>
+
+<p>The "Curse of Knowledge" is a cognitive bias that occurs when a person who is deeply familiar with a subject unconsciously assumes that others share the same background. This leads to the use of <strong>jargon</strong>, <strong>acronyms</strong>, and <strong>technical terminology</strong> that the audience does not understand.</p>
+
+<p>The antidote is simple: <strong>explain in plain, simple terms.</strong> Pretend you are explaining the concept to an intelligent person who has no background in your field. Strip away every piece of jargon. Replace every technical term with an everyday equivalent.</p>
+
+<h3>1.3 The BAD vs. GOOD Example</h3>
+
+<div class="example-bad">
+"We want to build a forecasting model which will statistically help you predict the sales..."
+<br><br>
+<em>Why bad? Leads with the method, uses jargon, no tangible benefit for the audience.</em>
+</div>
+
+<div class="example-good">
+"Our statistical forecasting approach will help you reduce inventory costs from USD 8bn to USD 1bn."
+<br><br>
+<em>Why good? Leads with business outcome, provides specific numbers, value proposition is crystal clear.</em>
+</div>
+
+<div class="callout callout-key">
+Always translate your technical capability into a dollar value, a percentage improvement, or a concrete business result. Numbers make your message tangible and memorable.
+</div>
+
+<h3>1.4 The Death Star Writing Examples</h3>
+
+<p>The Death Star examples illustrate the difference between good and bad technical writing using a scenario everyone can relate to &mdash; the destruction of a fictional space station.</p>
+
+<ul>
+<li><strong>Lead with the conclusion.</strong> Do not build up to it. State the most important fact first.</li>
+<li><strong>Use active voice.</strong> "Rebel forces destroyed the Death Star" is better than "The Death Star was destroyed by rebel forces."</li>
+<li><strong>Keep it short.</strong> Every extra word dilutes the message.</li>
+<li><strong>Make action items explicit.</strong> If the reader needs to do something, say so clearly.</li>
+<li><strong>Avoid burying bad news.</strong> If the news is important, do not hide it in paragraph three.</li>
+</ul>
+
+<!-- ADISAS -->
+<h2 id="s1-adisas">2. The ADISAS Framework</h2>
+
+<p>ADISAS is a comprehensive framework that categorizes <strong>six fundamental forms of communication</strong>:</p>
+
+<table>
+<thead><tr><th>Letter</th><th>Form</th><th>Core Idea</th></tr></thead>
+<tbody>
+<tr><td><strong>A</strong></td><td>Argument</td><td>Structured claim + evidence to persuade</td></tr>
+<tr><td><strong>D</strong></td><td>Dialogue</td><td>Two-way interactive exchange of ideas</td></tr>
+<tr><td><strong>I</strong></td><td>Instructions</td><td>Step-by-step directive to tell someone what to do</td></tr>
+<tr><td><strong>S</strong></td><td>Summary</td><td>Condensed version of longer information</td></tr>
+<tr><td><strong>A</strong></td><td>Analogy</td><td>Explain unfamiliar via familiar comparison</td></tr>
+<tr><td><strong>S</strong></td><td>Story</td><td>Narrative with characters, conflict, resolution</td></tr>
+</tbody>
+</table>
+
+<h3>Argument</h3>
+<p>An <strong>Argument</strong> is a structured form of communication where the speaker presents a <strong>claim</strong> and supports it with <strong>evidence, logic, and reasoning</strong>. Structure: (1) State the claim clearly, (2) Present the evidence, (3) Address counterarguments, (4) Conclude with a call to action.</p>
+
+<h3>Dialogue</h3>
+<p><strong>Dialogue</strong> is two-way communication &mdash; a conversation, a discussion, a back-and-forth exchange. Hallmarks: active listening, open-ended questions, responsiveness, mutual respect. Particularly important in business analytics for uncovering the real business problem.</p>
+
+<h3>Instructions</h3>
+<p><strong>Instructions</strong> are directive, step-by-step, and action-oriented. Characteristics: sequential clarity, specificity, completeness, and brevity. Central to SOPs, user manuals, onboarding documents, and project briefs.</p>
+
+<h3>Summary</h3>
+<p>A <strong>Summary</strong> is a condensed version of longer information. Principles: capture the essence, maintain accuracy, respect the audience's time, highlight action items. The Executive Summary is often the only section senior leadership reads.</p>
+
+<div class="callout callout-exam">
+You must be able to (a) define each of the six forms, (b) give an example in a business context, and (c) explain when each form is most appropriate. A 5-mark question on ADISAS will typically ask you to explain all six briefly or two/three in depth with examples.
+</div>
+
+<!-- ANALOGY -->
+<h2 id="s1-analogy">3. Analogy &mdash; The Four Types</h2>
+
+<p>An analogy explains an unfamiliar concept by relating it to something the audience already understands. There are <strong>four types</strong>:</p>
+
+<h3>3.1 Union (Merging Two Things)</h3>
+<div class="callout callout-def">
+A Union analogy explains a new concept by showing how it merges or combines two existing, familiar things into one.
+</div>
+<p><strong>Classic Example &mdash; E-mail:</strong> "Electronic" + "Mail." Everyone understood mail and electronic. By merging them, e-mail became immediately comprehensible.</p>
+<p><strong>Business Application:</strong> "Think of our new platform as the Uber of freight logistics &mdash; it combines real-time tracking with on-demand booking."</p>
+
+<h3>3.2 Addition (Adding to Something Existing)</h3>
+<div class="callout callout-def">
+An Addition analogy explains something new by describing it as a familiar thing with something extra added.
+</div>
+<p><strong>Classic Example &mdash; Drive-In Movie Theatre:</strong> A movie theatre (familiar) + watching from your car (added).</p>
+<p><strong>Business Application:</strong> "Our new CRM is like Salesforce, but with built-in AI-powered lead scoring."</p>
+
+<h3>3.3 Subtraction (Removing Something)</h3>
+<div class="callout callout-def">
+A Subtraction analogy explains something new by describing a familiar thing with something removed.
+</div>
+<p><strong>Classic Example &mdash; Amazon:</strong> A bookstore (familiar) minus the physical store (subtracted).</p>
+<p><strong>Business Application:</strong> "Our service is like traditional consulting, minus the six-month timeline. We deliver in two weeks."</p>
+
+<h3>3.4 Division (Splitting into Parts)</h3>
+<div class="callout callout-def">
+A Division analogy explains something new by breaking a familiar concept into its parts and rearranging them.
+</div>
+<p><strong>Classic Example &mdash; Reverse Mortgage:</strong> In a regular mortgage, you pay the bank and gradually own more house. A reverse mortgage divides and reverses this &mdash; the bank pays you, and gradually owns more of your house.</p>
+
+<div class="callout callout-exam">
+If asked to explain the four types, always provide: (1) type name, (2) one-sentence definition, (3) the classic example, (4) brief explanation of why it works. Full marks guaranteed.
+</div>
+
+<!-- STORY -->
+<h2 id="s1-story">4. Story &mdash; Two Narrative Formats</h2>
+
+<h3>4.1 The Classic / Disney Format</h3>
+<p>A five-part narrative arc:</p>
+<ol>
+<li><strong>"Once upon a time..."</strong> &mdash; Set the scene.</li>
+<li><strong>"Every day..."</strong> &mdash; Describe the routine / status quo.</li>
+<li><strong>"Until one day..."</strong> &mdash; The problem / disruption.</li>
+<li><strong>"Because of that..."</strong> &mdash; The solution / intervention.</li>
+<li><strong>"Until finally..."</strong> &mdash; The happy ending / results.</li>
+</ol>
+
+<p><em>Example:</em> "Once upon a time, there was a retail chain with 500 stores... Every day, they ordered inventory on intuition... Until one day, they had USD 8 billion in unsold inventory... Because of that, they engaged our analytics team... Until finally, inventory costs dropped to USD 1 billion."</p>
+
+<h3>4.2 The Problem-Action-Conclusion (PAC) Format</h3>
+<p>A more direct, three-part business format:</p>
+<ol>
+<li><strong>Problem:</strong> Define the challenge. Quantify it.</li>
+<li><strong>Action:</strong> Steps taken / methodology / solution implemented.</li>
+<li><strong>Conclusion:</strong> Results. Quantify the outcome.</li>
+</ol>
+
+<table>
+<thead><tr><th>Use Disney Format When...</th><th>Use PAC Format When...</th></tr></thead>
+<tbody>
+<tr><td>Presenting to a broad audience</td><td>Writing a business report or case study</td></tr>
+<tr><td>Keynotes and pitches</td><td>Project summaries</td></tr>
+<tr><td>Building emotional engagement</td><td>Audience expects brevity and directness</td></tr>
+</tbody>
+</table>
+
+<!-- WRITE FAST -->
+<h2 id="s1-write">5. Write Fast, Edit Slow</h2>
+
+<blockquote>"The first draft of anything is shit." &mdash; Ernest Hemingway</blockquote>
+
+<p><strong>Phase 1 &mdash; Write Fast:</strong> Get ideas onto the page without stopping to correct grammar or rephrase sentences. The creative process and the editorial process use different cognitive modes; combining them creates a bottleneck.</p>
+
+<p><strong>Phase 2 &mdash; Edit Slow:</strong> Go through every sentence deliberately. Check clarity, grammar, structure, word choice, tone, and flow. This is where mediocre writing becomes excellent writing.</p>
+
+<h3>The Five Levels of Difficulty in Writing</h3>
+<table>
+<thead><tr><th>Level</th><th>Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Copying / Transcription</td><td>Meeting notes, transcription</td></tr>
+<tr><td>2</td><td>Summarizing / Paraphrasing</td><td>Executive summary of a report</td></tr>
+<tr><td>3</td><td>Corresponding / Responding</td><td>Client emails, status updates</td></tr>
+<tr><td>4</td><td>Analyzing / Arguing</td><td>Business case, research paper</td></tr>
+<tr><td>5</td><td>Creating / Innovating</td><td>Thought leadership, novel proposal</td></tr>
+</tbody>
+</table>
+
+<div class="callout callout-key">
+As you move from Level 1 to Level 5, you need proportionally more time for editing. The "write fast, edit slow" principle becomes increasingly important at higher levels.
+</div>
+
+<!-- SVO -->
+<h2 id="s1-svo">6. Writing Clarity &mdash; Subject-Verb-Object Structure</h2>
+
+<p>The clearest English sentence follows <strong>Subject-Verb-Object (SVO)</strong> order. This is not merely a grammar rule &mdash; it is a communication strategy.</p>
+
+<table>
+<thead><tr><th>Arrangement</th><th>Meaning</th><th>Clarity</th></tr></thead>
+<tbody>
+<tr><td>"Man Bites Dog"</td><td>A man bit a dog (newsworthy!)</td><td>Clear &amp; unambiguous</td></tr>
+<tr><td>"Dog Bites Man"</td><td>A dog bit a man (ordinary)</td><td>Clear &amp; unambiguous</td></tr>
+<tr><td>"Man Dog Bites"</td><td>???</td><td>Ambiguous &amp; confusing</td></tr>
+</tbody>
+</table>
+
+<div class="example-bad">
+"Significant cost reductions across multiple operational areas were achieved by the implementation of the new system by the IT department."
+</div>
+
+<div class="example-good">
+"The IT department implemented a new system that reduced costs across multiple operational areas."
+</div>
+
+<p><strong>Additional Clarity Principles:</strong> Use short sentences (&lt;25 words). Use active voice. Put the most important information first. One idea per sentence. Avoid nominalizations ("We decided" not "We made a decision").</p>
+
+<!-- ETHICS -->
+<h2 id="s1-ethics-comm">7. Ethics and Communication</h2>
+
+<ol>
+<li><strong>Integrity of Research Findings</strong> &mdash; Report findings as they are. Do not cherry-pick data. Avoid p-hacking.</li>
+<li><strong>Honest Reporting</strong> &mdash; Every number and chart must be accurate. Be transparent about limitations.</li>
+<li><strong>Transparency of Methods</strong> &mdash; Disclose data sources, methods, assumptions, and conflicts of interest.</li>
+<li><strong>Respect for the Audience</strong> &mdash; Do not manipulate through emotional appeals that bypass rational judgment.</li>
+<li><strong>Confidentiality and Privacy</strong> &mdash; Protect personal data. Comply with GDPR, CCPA, etc.</li>
+<li><strong>Avoiding Conflicts of Interest</strong> &mdash; Disclose any personal or financial interest in outcomes.</li>
+</ol>
+
+<div class="callout callout-exam">
+For a 5-mark question on ethics, structure around 3&ndash;4 principles with a brief example of how each can be violated and the consequences. Always mention integrity and honest reporting.
+</div>
+
+<!-- BUSINESS CASE -->
+<h2 id="s1-bizcase">8. Business Case Writing</h2>
+
+<p>A <strong>business case</strong> justifies a proposed project by showing benefits outweigh costs. It answers four questions: What is the problem? What are the solutions? Which is recommended? What will it cost/deliver?</p>
+
+<h3>Structure</h3>
+<ol>
+<li><strong>Executive Summary</strong> &mdash; One page max. Lead with benefit (WIIFM).</li>
+<li><strong>Problem Statement</strong> &mdash; Quantify the problem.</li>
+<li><strong>Analysis of Options</strong> &mdash; At least 2&ndash;3 options including "do nothing."</li>
+<li><strong>Recommended Solution</strong> &mdash; Why this option is superior.</li>
+<li><strong>Financial Analysis</strong> &mdash; TCO, ROI, Payback period, NPV.</li>
+<li><strong>Risk Assessment</strong> &mdash; Technical, financial, operational, market risks.</li>
+<li><strong>Implementation Plan</strong> &mdash; Timeline, milestones, resources.</li>
+<li><strong>Conclusion &amp; Call to Action</strong> &mdash; What you need approved.</li>
+</ol>
+
+<p><strong>Key Principles:</strong> Lead with outcome, quantify everything, be honest about risks, keep it concise, use visuals wisely, know your audience.</p>
+
+<div class="section-divider">End of Section 1</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 2: RM FUNDAMENTALS -->
+<!-- ============================================================ -->
+
+<h2 id="s2-meaning">9. Meaning of Research</h2>
+
+<h3>Etymology</h3>
+<p>The word <strong>Research</strong> comes from the French "recherche": <strong>"Re"</strong> (again) + <strong>"Search"</strong> (to look for). It literally means <em>to search again</em> &mdash; a systematic, repeated, and careful search for new knowledge.</p>
+
+<h3>Key Definitions</h3>
+
+<div class="callout callout-def">
+<strong>C.R. Kothari:</strong> "A careful investigation or inquiry especially through search for new facts in any branch of knowledge."
+</div>
+
+<div class="callout callout-def">
+<strong>Clifford Woody:</strong> "Defining and redefining problems, formulating hypothesis or suggested solutions; collecting, organising and evaluating data; making deductions and reaching conclusions; and at last carefully testing the conclusions to determine whether they fit the formulating hypothesis."
+</div>
+
+<div class="callout callout-def">
+<strong>Redman and Mory:</strong> "A systematized effort to gain new knowledge."
+</div>
+
+<p>Other definitions by J. Francis Rummel (endeavour to discover, develop, and verify knowledge), P.M. Cook (honest, exhaustive, intelligent searching for facts), John W. Best (systematic activity directed towards discovery), and P.V. Young (systematic method of exploring, analysing, and conceptualising social life).</p>
+
+<div class="callout callout-exam">
+When asked to define research, cite at least two definitions (Kothari and Woody are safest) and mention the etymological breakdown (Re + Search).
+</div>
+
+<!-- OBJECTIVES -->
+<h2 id="s2-objectives">10. Objectives of Research</h2>
+
+<table>
+<thead><tr><th>#</th><th>Objective</th><th>Study Type</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>Gain familiarity with a phenomenon</td><td>Exploratory / Formulative</td><td>Investigating impact of AI on rural employment</td></tr>
+<tr><td>2</td><td>Portray characteristics accurately</td><td>Descriptive</td><td>Demographic profile of online shoppers</td></tr>
+<tr><td>3</td><td>Determine frequency / association</td><td>Diagnostic</td><td>Frequency of complaints vs. delivery delays</td></tr>
+<tr><td>4</td><td>Test causal hypothesis</td><td>Hypothesis-Testing</td><td>Do free school meals improve academic performance?</td></tr>
+</tbody>
+</table>
+
+<!-- MOTIVATION -->
+<h2 id="s2-motivation">11. Motivation in Research</h2>
+
+<p>Remember the mnemonic: <strong>D-P-I-S-R</strong></p>
+
+<ol>
+<li><strong>D</strong>egree &mdash; Desire to get a research degree (M.Phil., Ph.D.) with its benefits</li>
+<li><strong>P</strong>roblem-solving &mdash; Desire to face the challenge of solving unsolved problems</li>
+<li><strong>I</strong>ntellectual joy &mdash; Desire for creative, original work; the process of discovery</li>
+<li><strong>S</strong>ervice to society &mdash; Contributing to welfare of society</li>
+<li><strong>R</strong>espectability &mdash; Social prestige; the title of "Doctor"</li>
+</ol>
+
+<!-- CHARACTERISTICS -->
+<h2 id="s2-characteristics">12. Characteristics of Research</h2>
+
+<h4>From Standard Textbooks (Kothari)</h4>
+<ol>
+<li>Focus on priority problems</li>
+<li>Systematic</li>
+<li>Logical (inductive + deductive)</li>
+<li>Reductive</li>
+<li>Replicable</li>
+<li>Generative</li>
+<li>Action-oriented</li>
+<li>Multidisciplinary</li>
+<li>Simple, timely, time-bound</li>
+<li>Cost-effective</li>
+<li>Well-documented</li>
+</ol>
+
+<h4>From Pandey Book</h4>
+<ol start="12">
+<li>Directed toward solution of a problem</li>
+<li>Requires expertise</li>
+<li>Emphasises development of generalisations, principles, theories</li>
+<li>Based on empirical evidence (observable experience)</li>
+<li>Demands accurate observation and description</li>
+<li>Involves gathering new data or using existing data for a new purpose</li>
+<li>Requires carefully designed, rigorous procedures</li>
+<li>Objective and logical</li>
+<li>Patient and unhurried activity</li>
+<li>Carefully recorded and reported</li>
+<li>Requires courage</li>
+</ol>
+
+<div class="callout callout-exam">
+For a 5-mark question, list 8&ndash;10 characteristics and briefly explain each. If the question asks "as per Pandey," focus on the second set.
+</div>
+
+<!-- TYPES -->
+<h2 id="s2-types">13. Types of Research</h2>
+
+<table>
+<thead><tr><th>Pair</th><th>Type A</th><th>Type B</th></tr></thead>
+<tbody>
+<tr><td><strong>Purpose</strong></td><td><strong>Applied:</strong> Solve an immediate practical problem</td><td><strong>Fundamental (Basic/Pure):</strong> Expand knowledge, formulate theory</td></tr>
+<tr><td><strong>Depth</strong></td><td><strong>Descriptive:</strong> Report what is happening (surveys, fact-finding)</td><td><strong>Analytical:</strong> Critically evaluate facts/information</td></tr>
+<tr><td><strong>Data Nature</strong></td><td><strong>Quantitative:</strong> Numerical data, statistical analysis</td><td><strong>Qualitative:</strong> Opinions, motivations, meanings; interviews, focus groups</td></tr>
+<tr><td><strong>Abstraction</strong></td><td><strong>Conceptual:</strong> Abstract ideas/theory (philosophers)</td><td><strong>Empirical:</strong> Data-based, experimental, observation</td></tr>
+<tr><td><strong>Time</strong></td><td><strong>One-time (Cross-sectional):</strong> Single snapshot</td><td><strong>Longitudinal:</strong> Multiple time periods</td></tr>
+<tr><td><strong>Setting</strong></td><td><strong>Field:</strong> Real-world settings</td><td><strong>Laboratory:</strong> Controlled, artificial environment</td></tr>
+<tr><td><strong>Orientation</strong></td><td><strong>Conclusion-oriented:</strong> Academic, free to redesign</td><td><strong>Decision-oriented:</strong> For a decision-maker, constrained</td></tr>
+</tbody>
+</table>
+
+<p><strong>Other types:</strong> Simulation research, Clinical/Diagnostic research, Historical research, Exploratory vs. Formalised research.</p>
+
+<!-- APPROACHES -->
+<h2 id="s2-approaches">14. Research Approaches</h2>
+
+<h3>Quantitative Approach</h3>
+<ul>
+<li><strong>Inferential:</strong> Sample data &rarr; inferences about population (surveys + statistical tests)</li>
+<li><strong>Experimental:</strong> Manipulate variables, control groups, treatment groups</li>
+<li><strong>Simulation:</strong> Artificial environment / computer model of a real-world process</li>
+</ul>
+
+<h3>Qualitative Approach</h3>
+<p>Subjective assessment of attitudes, opinions, behaviour. Techniques: focus groups, case studies, ethnography, phenomenology, grounded theory, content analysis. Seeks to understand <em>how</em> and <em>why</em>.</p>
+
+<div class="callout callout-key">
+Quantitative = numbers, measurement, statistical analysis, objectivity, generalisability.<br>
+Qualitative = words, meaning, interpretation, subjectivity, depth.
+</div>
+
+<!-- SIGNIFICANCE -->
+<h2 id="s2-significance">15. Significance of Research</h2>
+
+<ul>
+<li><strong>Business &amp; Industry:</strong> Market research, operations research, financial research, competitive advantage</li>
+<li><strong>Government &amp; Policy:</strong> Taxation, healthcare, education, evidence-based policymaking</li>
+<li><strong>Social Sciences:</strong> Understanding human behaviour, developing theories, social reform</li>
+<li><strong>Students &amp; Academics:</strong> Critical thinking, career building, research degrees</li>
+</ul>
+
+<!-- METHODS vs METHODOLOGY -->
+<h2 id="s2-methods-vs-methodology">16. Research Methods vs. Research Methodology</h2>
+
+<table>
+<thead><tr><th>Aspect</th><th>Research Methods</th><th>Research Methodology</th></tr></thead>
+<tbody>
+<tr><td>Definition</td><td>Techniques and tools used to conduct research</td><td>Science of studying how research is done scientifically</td></tr>
+<tr><td>Scope</td><td>Narrower &mdash; specific techniques</td><td>Broader &mdash; includes methods + rationale</td></tr>
+<tr><td>Focus</td><td>"How" &mdash; how to collect, analyse data</td><td>"Why" and "How" &mdash; why a method was chosen</td></tr>
+<tr><td>Nature</td><td>Practical and operational</td><td>Theoretical and conceptual</td></tr>
+<tr><td>Example</td><td>Questionnaire, interview, regression</td><td>Framework explaining why questionnaire was chosen over interview</td></tr>
+</tbody>
+</table>
+
+<div class="callout callout-key">
+<strong>Methods = the tools. Methodology = the science behind choosing and using those tools.</strong><br>
+Kothari: "Research methodology is a way to systematically solve the research problem."
+</div>
+
+<!-- CRITERIA -->
+<h2 id="s2-criteria">17. Criteria of Good Research</h2>
+
+<ol>
+<li><strong>Clearly defined purpose</strong></li>
+<li><strong>Detailed description of procedure</strong> (enough for replication)</li>
+<li><strong>Carefully planned design</strong> (minimise bias, yield objective results)</li>
+<li><strong>Frank and honest reporting</strong> (including shortcomings)</li>
+<li><strong>Adequate and appropriate analysis</strong></li>
+<li><strong>Conclusions justified by data</strong> (no overstatement)</li>
+<li><strong>Researcher integrity and competence</strong></li>
+</ol>
+
+<div class="section-divider">End of Section 2</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 3: RESEARCH PROCESS -->
+<!-- ============================================================ -->
+
+<h2 id="s3-steps">18. Steps in the Research Process</h2>
+
+<table>
+<thead><tr><th>Step</th><th>Description</th></tr></thead>
+<tbody>
+<tr><td><strong>i.</strong></td><td><strong>Formulating the Research Problem</strong> &mdash; Identify, understand, learn about, and narrow down the problem</td></tr>
+<tr><td><strong>ii.</strong></td><td><strong>Extensive Literature Survey</strong> &mdash; Narrow topic, search systematically, read critically, organize by themes, develop thesis, write review</td></tr>
+<tr><td><strong>iii.</strong></td><td><strong>Developing Hypotheses</strong> &mdash; Tentative, testable statements about variable relationships</td></tr>
+<tr><td><strong>iv.</strong></td><td><strong>Preparing Research Design</strong> &mdash; Blueprint: what data, how, from whom, how analysed</td></tr>
+<tr><td><strong>v.</strong></td><td><strong>Determining Sample Design</strong> &mdash; Define population, choose sampling method, determine size</td></tr>
+<tr><td><strong>vi.</strong></td><td><strong>Collecting Data</strong> &mdash; Observation, interview, questionnaire, schedules</td></tr>
+<tr><td><strong>vii.</strong></td><td><strong>Execution</strong> &mdash; Train investigators, pilot test, field collection, quality monitoring</td></tr>
+<tr><td><strong>viii.</strong></td><td><strong>Data Analysis</strong> &mdash; Coding, tabulation, statistical analysis</td></tr>
+<tr><td><strong>ix.</strong></td><td><strong>Hypothesis Testing</strong> &mdash; State H0/H1, select alpha, compute test statistic, decide</td></tr>
+<tr><td><strong>x.</strong></td><td><strong>Generalization &amp; Interpretation</strong> &mdash; Extend findings to population, explain meaning</td></tr>
+<tr><td><strong>xi.</strong></td><td><strong>Preparing the Report</strong> &mdash; Formal documentation of entire process and findings</td></tr>
+</tbody>
+</table>
+
+<!-- HYPOTHESIS -->
+<h2 id="s3-hypothesis">19. Research Hypothesis</h2>
+
+<div class="callout callout-def">
+A research hypothesis is a tentative, testable statement or prediction about the relationship between two or more variables.
+</div>
+
+<h3>Types of Hypotheses</h3>
+<table>
+<thead><tr><th>Type</th><th>Description</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Null (H0)</strong></td><td>No significant relationship/difference exists</td><td>"No difference in performance between male and female students"</td></tr>
+<tr><td><strong>Alternative (H1)</strong></td><td>A significant relationship/difference DOES exist</td><td>"There IS a significant difference in performance"</td></tr>
+<tr><td><strong>Simple</strong></td><td>One IV &rarr; one DV</td><td>"Study hours &rarr; exam scores"</td></tr>
+<tr><td><strong>Complex</strong></td><td>Two+ IVs and/or two+ DVs</td><td>"Study hours + motivation &rarr; scores + retention"</td></tr>
+<tr><td><strong>Directional</strong></td><td>Specifies direction (higher, lower)</td><td>"Tutoring students score <em>higher</em>"</td></tr>
+<tr><td><strong>Non-directional</strong></td><td>Difference exists but direction unspecified</td><td>"There is a difference between tutored and non-tutored"</td></tr>
+</tbody>
+</table>
+
+<h3>Approaches to Formulating Hypotheses (Kothari)</h3>
+<ol>
+<li>Discussions with colleagues and experts</li>
+<li>Assessment of existing data and records</li>
+<li>Evaluation of previous studies</li>
+<li>Personal investigation and field survey</li>
+</ol>
+
+<!-- RESEARCH DESIGN -->
+<h2 id="s3-design">20. Research Design</h2>
+
+<div class="callout callout-def">
+A research design is the <strong>framework or blueprint</strong> that guides the conduct of a research study &mdash; specifying what data to collect, from whom, how, and by what procedures.
+</div>
+
+<h3>Purpose</h3>
+<ol>
+<li>Minimizes expenditure of effort, time, and money</li>
+<li>Facilitates smooth research operations</li>
+<li>Enables collection of relevant and adequate data</li>
+<li>Provides a blueprint for action</li>
+<li>Allows external review of feasibility and rigor</li>
+<li>Keeps researcher focused on objectives</li>
+</ol>
+
+<h3>Characteristics of Good Design</h3>
+<ul>
+<li><strong>Objectivity</strong> &mdash; minimise researcher bias</li>
+<li><strong>Reliability</strong> &mdash; consistent results on repetition</li>
+<li><strong>Validity</strong> &mdash; internal (effects attributable to IV) + external (generalisable)</li>
+<li><strong>Generalizability</strong> &mdash; findings extend beyond the sample</li>
+</ul>
+
+<h3>Types of Research Designs</h3>
+<table>
+<thead><tr><th>Type</th><th>Purpose</th><th>Key Features</th></tr></thead>
+<tbody>
+<tr><td><strong>Exploratory</strong></td><td>Gain familiarity, generate ideas</td><td>Flexible, open-ended; literature review, expert interviews, focus groups</td></tr>
+<tr><td><strong>Descriptive</strong></td><td>Describe characteristics accurately</td><td>Surveys, observational; "what is" not "why"</td></tr>
+<tr><td><strong>Experimental</strong></td><td>Establish cause-and-effect</td><td>Random assignment, control groups, pre/post-tests</td></tr>
+<tr><td><strong>Diagnostic</strong></td><td>Identify causes/associations</td><td>Cross-sectional, comparative; frequency &amp; association</td></tr>
+</tbody>
+</table>
+
+<!-- DATA COLLECTION -->
+<h2 id="s3-data-collection">21. Data Collection</h2>
+
+<div class="callout callout-key">
+<strong>"Data can be BAD but not FAKE."</strong> Data may be imperfect, but it must never be fabricated, falsified, or manipulated.
+</div>
+
+<h3>Primary Data vs. Secondary Data</h3>
+<table>
+<thead><tr><th>Aspect</th><th>Primary Data</th><th>Secondary Data</th></tr></thead>
+<tbody>
+<tr><td>Source</td><td>Collected first-hand by the researcher</td><td>Previously collected by someone else</td></tr>
+<tr><td>Relevance</td><td>Directly relevant to problem</td><td>May not be directly relevant</td></tr>
+<tr><td>Cost</td><td>Expensive, time-consuming</td><td>Cheaper, readily available</td></tr>
+<tr><td>Control</td><td>Full control over quality</td><td>No control over collection methods</td></tr>
+</tbody>
+</table>
+
+<h3>Methods of Primary Data Collection</h3>
+<table>
+<thead><tr><th>Method</th><th>Description</th><th>Advantage</th><th>Disadvantage</th></tr></thead>
+<tbody>
+<tr><td><strong>Observation</strong></td><td>Watching &amp; recording behaviour</td><td>Natural setting, no respondent bias</td><td>Time-consuming, Hawthorne effect</td></tr>
+<tr><td><strong>Interview</strong></td><td>Direct verbal exchange</td><td>Depth, clarification, non-verbal cues</td><td>Expensive, interviewer bias</td></tr>
+<tr><td><strong>Questionnaire</strong></td><td>Written questions, self-completion</td><td>Efficient for large samples, anonymous</td><td>Low response rate, no clarification</td></tr>
+<tr><td><strong>Schedule</strong></td><td>Like questionnaire, but filled by enumerator</td><td>Higher completion, suitable for illiterate</td><td>Expensive, enumerator bias</td></tr>
+</tbody>
+</table>
+
+<!-- DATA ANALYSIS -->
+<h2 id="s3-data-analysis">22. Data Analysis</h2>
+
+<ul>
+<li><strong>Coding:</strong> Assigning numerical/categorical labels to data</li>
+<li><strong>Tabulation:</strong> Organizing data into tables and frequency distributions (simple and cross-tabulation)</li>
+<li><strong>Statistical Inference:</strong> Estimation (point/interval) and hypothesis testing (t-tests, chi-square, ANOVA, regression)</li>
+</ul>
+
+<h4>Model Building Approaches</h4>
+<table>
+<thead><tr><th>Approach</th><th>Use Case</th><th>Examples</th></tr></thead>
+<tbody>
+<tr><td>Classification</td><td>Categorical DV</td><td>Logistic regression, decision trees, SVM</td></tr>
+<tr><td>Regression</td><td>Continuous DV</td><td>Linear, multiple, polynomial regression</td></tr>
+<tr><td>Clustering</td><td>Discover natural groupings</td><td>K-means, hierarchical clustering</td></tr>
+<tr><td>Dimensionality Reduction</td><td>High-dimensional data</td><td>PCA, Factor Analysis</td></tr>
+<tr><td>Deep Learning</td><td>Complex non-linear patterns</td><td>Neural networks (CNN, RNN, transformers)</td></tr>
+</tbody>
+</table>
+
+<!-- GENERALIZATION -->
+<h2 id="s3-generalization">23. Generalization, Interpretation &amp; Report</h2>
+
+<p><strong>Generalization:</strong> Extending findings from sample to population. Must be done cautiously, considering sampling limitations, contextual factors, and statistical vs. practical significance.</p>
+
+<p><strong>Interpretation:</strong> Explaining meaning of findings, relating to literature, identifying practical implications, discussing limitations, suggesting future research.</p>
+
+<p><strong>Report structure:</strong> Preliminary pages &rarr; Introduction &rarr; Literature review &rarr; Methodology &rarr; Results &rarr; Discussion &rarr; Conclusion &amp; Recommendations &rarr; References &rarr; Appendices.</p>
+
+<!-- SAMPLE SIZE -->
+<h2 id="s3-sample-size">24. Sample Size, Statistical Power, Type I &amp; Type II Errors</h2>
+
+<p><em>[Asked in June 2025 ESA]</em></p>
+
+<h3>Type I Error (False Positive)</h3>
+<div class="callout callout-def">
+Rejecting a true null hypothesis. Probability = <strong>&alpha;</strong> (typically 0.05). You conclude an effect exists when it doesn't.
+</div>
+
+<h3>Type II Error (False Negative)</h3>
+<div class="callout callout-def">
+Failing to reject a false null hypothesis. Probability = <strong>&beta;</strong>. You miss a real effect.
+</div>
+
+<h3>Statistical Power</h3>
+<blockquote>Power = 1 &minus; &beta;</blockquote>
+<p>The probability of correctly rejecting a false null hypothesis. Target: at least <strong>0.80 (80%)</strong>.</p>
+
+<h3>Decision Table</h3>
+<table>
+<thead><tr><th></th><th>H0 Actually TRUE</th><th>H0 Actually FALSE</th></tr></thead>
+<tbody>
+<tr><td><strong>Fail to Reject H0</strong></td><td>Correct (Confidence = 1&minus;&alpha;)</td><td>Type II Error (&beta;) &mdash; False Negative</td></tr>
+<tr><td><strong>Reject H0</strong></td><td>Type I Error (&alpha;) &mdash; False Positive</td><td>Correct (Power = 1&minus;&beta;)</td></tr>
+</tbody>
+</table>
+
+<h3>Factors Influencing Power</h3>
+<ol>
+<li><strong>Sample size</strong> &uarr; &rarr; Power &uarr; (most direct way)</li>
+<li><strong>Effect size</strong> &uarr; &rarr; Power &uarr;</li>
+<li><strong>Alpha (&alpha;)</strong> &uarr; &rarr; Power &uarr; (but Type I risk &uarr;)</li>
+<li><strong>Variability</strong> &darr; &rarr; Power &uarr;</li>
+<li>Parametric tests generally more powerful than non-parametric</li>
+</ol>
+
+<div class="callout callout-key">
+The only way to <strong>simultaneously reduce both Type I and Type II errors</strong> is to <strong>increase the sample size</strong>.
+</div>
+
+<!-- INFORMED CONSENT -->
+<h2 id="s3-consent">25. Informed Consent in Research</h2>
+
+<p><em>[Asked in June 2025 ESA]</em></p>
+
+<p>Informed consent is the process by which a participant is given sufficient information to make a <strong>voluntary, knowledgeable decision</strong> about participation. Grounded in the Belmont Report (1979).</p>
+
+<h3>Four Essential Elements</h3>
+
+<table>
+<thead><tr><th>Element</th><th>What It Means</th></tr></thead>
+<tbody>
+<tr><td><strong>Disclosure</strong></td><td>Provide all relevant information: purpose, procedures, risks, benefits, confidentiality, compensation, right to withdraw</td></tr>
+<tr><td><strong>Comprehension</strong></td><td>Ensure participant actually understands (clear language, opportunity to ask questions)</td></tr>
+<tr><td><strong>Voluntariness</strong></td><td>Free from coercion or undue influence; right to refuse/withdraw at any time</td></tr>
+<tr><td><strong>Competence</strong></td><td>Legal and mental capacity to consent; minors need guardian consent + assent</td></tr>
+</tbody>
+</table>
+
+<h3>How It Safeguards Rights</h3>
+<ul>
+<li><strong>Autonomy</strong> &mdash; right to self-determination</li>
+<li><strong>Protection from harm</strong> &mdash; informed risk assessment</li>
+<li><strong>Privacy &amp; confidentiality</strong> &mdash; transparent data handling</li>
+<li><strong>Dignity</strong> &mdash; participants as partners, not passive subjects</li>
+<li><strong>Accountability</strong> &mdash; documented ethical procedures</li>
+</ul>
+
+<div class="section-divider">End of Section 3</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 4: THESIS & ETHICS -->
+<!-- ============================================================ -->
+
+<h2 id="s4-abstract">26. Abstract Writing</h2>
+
+<p>The abstract is the most-read part of any research document (150&ndash;300 words for journals, up to one page for theses). Five-part structure:</p>
+
+<ol>
+<li><strong>Main Objective</strong> &mdash; first 1&ndash;2 sentences state the central aim</li>
+<li><strong>Need for the Research</strong> &mdash; gap/problem/limitation</li>
+<li><strong>How This Differs from Existing Work</strong> &mdash; the novelty statement</li>
+<li><strong>Proposed Methodology</strong> &mdash; concise description of method</li>
+<li><strong>Expected Outcomes / Results</strong> &mdash; key metrics (quantitative preferred)</li>
+</ol>
+
+<div class="callout callout-exam">
+The abstract should never contain references, undefined abbreviations, or detailed math. It must stand alone.
+</div>
+
+<!-- INTRO -->
+<h2 id="s4-intro">27. Introduction / Scope of Research</h2>
+
+<ol>
+<li>Introduction to the broad problem domain</li>
+<li>What motivates this specific research</li>
+<li>General application / practical relevance</li>
+<li>Brief "why and how" preview of methodology</li>
+<li><strong>Critical point:</strong> Literature survey must precede writing the introduction and abstract</li>
+</ol>
+
+<!-- LIT SURVEY -->
+<h2 id="s4-litsurvey">28. Documenting the Literature Survey</h2>
+
+<p>The literature survey is the intellectual backbone of any research document. It involves:</p>
+<ul>
+<li>Understanding other published works in depth</li>
+<li>Organizing by different concepts, theories, algorithms</li>
+<li>Evaluating merits and demerits of existing techniques</li>
+<li>Finalizing the research objective (addressing identified gap)</li>
+<li>Exploring data availability, tools, languages, hardware</li>
+</ul>
+
+<div class="callout callout-exam">
+A good literature survey table summarizes key papers with columns: Author/Year, Method, Dataset, Results, Limitations.
+</div>
+
+<!-- MATERIALS & METHODS -->
+<h2 id="s4-methods">29. Materials and Methods</h2>
+
+<ul>
+<li><strong>Start writing while performing experiments</strong> (don't wait until all are complete)</li>
+<li><strong>Funnel structure:</strong> General &rarr; specific (design &rarr; dataset &rarr; preprocessing &rarr; model &rarr; hyperparams &rarr; metrics)</li>
+<li><strong>Match method order to results order</strong></li>
+<li><strong>Cite everything:</strong> every algorithm, dataset, metric must be referenced</li>
+<li><strong>Discuss algorithms in detail; highlight modifications/innovations</strong></li>
+<li><strong>Do NOT discuss pros/cons here</strong> (that belongs in Discussion)</li>
+</ul>
+
+<!-- RESULTS -->
+<h2 id="s4-results">30. Results, Discussion &amp; Conclusion</h2>
+
+<table>
+<thead><tr><th>Section</th><th>Purpose</th><th>Contains</th></tr></thead>
+<tbody>
+<tr><td><strong>Results</strong></td><td>Present what was found (no interpretation)</td><td>Tables, graphs, statistical outcomes</td></tr>
+<tr><td><strong>Discussion</strong></td><td>Explain what results mean</td><td>Interpretation, comparison with prior work, unexpected results, limitations</td></tr>
+<tr><td><strong>Conclusion</strong></td><td>Distill paper into summary</td><td>Restate objective, key findings, future work</td></tr>
+</tbody>
+</table>
+
+<h4>Common Reasons for Rejection</h4>
+<ol>
+<li>Confusing tables and figures</li>
+<li>Inconsistent data (numbers in table don't match text)</li>
+<li>Unreported variables (learning rate, batch size, random seed)</li>
+<li>Over-interpretation (claiming generality from one dataset)</li>
+<li>Under-interpretation (raw numbers with no analysis)</li>
+</ol>
+
+<!-- APPENDIX & REFERENCES -->
+<h2 id="s4-references">31. Appendix &amp; References</h2>
+
+<p><strong>Appendix:</strong> Supplementary material (derivations, code, extended tables, questionnaires, hyperparameter grids).</p>
+
+<p><strong>References:</strong> Every cited work must appear in the reference list and vice versa. Common formats:</p>
+
+<table>
+<thead><tr><th>Format</th><th>Use</th><th>In-Text</th></tr></thead>
+<tbody>
+<tr><td><strong>MLA</strong></td><td>Humanities, Arts</td><td>(Smith 45)</td></tr>
+<tr><td><strong>APA</strong></td><td>Social Sciences, Psychology</td><td>(Smith, 2020)</td></tr>
+<tr><td><strong>Chicago</strong></td><td>History, Publishing</td><td>Footnotes or (Smith 2020)</td></tr>
+<tr><td><strong>Harvard</strong></td><td>UK universities</td><td>(Smith, 2020)</td></tr>
+<tr><td><strong>Vancouver</strong></td><td>Medicine</td><td>[1]</td></tr>
+<tr><td><strong>IEEE</strong></td><td>Engineering, CS</td><td>[1]</td></tr>
+</tbody>
+</table>
+
+<!-- RESEARCH PROPOSAL -->
+<h2 id="s4-proposal">32. Research Proposal Components</h2>
+
+<p><em>[Asked in June 2025 ESA]</em></p>
+
+<ol>
+<li><strong>Title</strong> &mdash; Concise, specific, informative</li>
+<li><strong>Introduction / Background</strong> &mdash; Broader context and significance</li>
+<li><strong>Literature Review</strong> &mdash; Targeted survey identifying the gap</li>
+<li><strong>Research Questions / Objectives</strong> &mdash; SMART objectives</li>
+<li><strong>Methodology</strong> &mdash; Design, data collection, tools, algorithms</li>
+<li><strong>Timeline</strong> &mdash; Gantt chart with milestones</li>
+<li><strong>Budget</strong> (if applicable) &mdash; Hardware, software, travel, publication fees</li>
+<li><strong>Expected Outcomes</strong> &mdash; Deliverables and impact</li>
+<li><strong>References</strong> &mdash; All cited works</li>
+</ol>
+
+<!-- CHOICE OF JOURNAL -->
+<h2 id="s4-journal">33. Choice of Journal</h2>
+
+<h3>Journal Types (Hierarchy)</h3>
+<p>Google Scholar &lt; UGC-CARE &lt; Scopus &lt; Web of Science / SCIE &lt; SCI</p>
+
+<h3>Journal Metrics</h3>
+<table>
+<thead><tr><th>Metric</th><th>Formula / Description</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td><strong>Impact Factor</strong></td><td>Citations in year N to articles in (N&minus;1, N&minus;2) / Articles in (N&minus;1, N&minus;2)</td><td>Clarivate / JCR</td></tr>
+<tr><td><strong>H-index</strong></td><td>Largest h such that h articles have &ge; h citations each</td><td>Multiple</td></tr>
+<tr><td><strong>CiteScore</strong></td><td>Citations in year N to docs in (N&minus;3 to N) / Docs in (N&minus;3 to N)</td><td>Scopus / Elsevier</td></tr>
+</tbody>
+</table>
+
+<h3>Peer Review Types</h3>
+<ul>
+<li><strong>Single-blind:</strong> Reviewers know authors, authors don't know reviewers (most common)</li>
+<li><strong>Double-blind:</strong> Neither party knows identities (reduces bias)</li>
+<li><strong>Open review:</strong> Both identities known; reports may be published</li>
+</ul>
+
+<!-- CONFERENCE vs JOURNAL -->
+<h2 id="s4-confvsjournal">34. Conference vs. Journal Publications</h2>
+
+<table>
+<thead><tr><th>Aspect</th><th>Conference</th><th>Journal</th></tr></thead>
+<tbody>
+<tr><td>Scope</td><td>Preliminary/incremental results</td><td>Complete, mature research</td></tr>
+<tr><td>Length</td><td>4&ndash;8 pages</td><td>10&ndash;30+ pages</td></tr>
+<tr><td>Review</td><td>Program committee, single round</td><td>2&ndash;3 expert peers, multiple rounds</td></tr>
+<tr><td>Timeline</td><td>2&ndash;4 months, fixed deadline</td><td>1&ndash;6 months, rolling</td></tr>
+<tr><td>Prestige</td><td>Very high in CS (NeurIPS, CVPR)</td><td>Higher in most other fields</td></tr>
+<tr><td>Speed</td><td>Fast dissemination</td><td>Slower (6&ndash;18 months)</td></tr>
+<tr><td>Revision</td><td>Usually accept/reject only</td><td>Multiple revision cycles</td></tr>
+<tr><td>Presentation</td><td>Oral/poster + networking</td><td>Not required</td></tr>
+</tbody>
+</table>
+
+<!-- PUBLICATION ETHICS -->
+<h2 id="s4-pubethics">35. Publication Ethics</h2>
+
+<h3>35.1 Plagiarism</h3>
+<p><strong>Five forms:</strong></p>
+<ol>
+<li><strong>Verbatim</strong> (copy-paste without quotes/citation)</li>
+<li><strong>Paraphrasing</strong> (rewording without citing source)</li>
+<li><strong>Mosaic/patchwork</strong> (stitching phrases from multiple sources)</li>
+<li><strong>Idea plagiarism</strong> (presenting others' concepts as your own)</li>
+<li><strong>Figure/data plagiarism</strong> (using others' images/data without permission)</li>
+</ol>
+
+<h3>35.2 Self-Plagiarism</h3>
+<p>Reusing substantial portions of own previously published work without disclosure. Violates originality expectation and may infringe copyright. Never submit same manuscript to multiple journals simultaneously.</p>
+
+<h3>35.3 Fabrication &amp; Falsification</h3>
+<table>
+<thead><tr><th>Type</th><th>Definition</th><th>Example</th></tr></thead>
+<tbody>
+<tr><td><strong>Fabrication</strong></td><td>Creating data/results that don't exist</td><td>Reporting experiments never conducted</td></tr>
+<tr><td><strong>Falsification</strong></td><td>Manipulating data/processes so results are misrepresented</td><td>Removing inconvenient data points, p-hacking, HARKing</td></tr>
+</tbody>
+</table>
+
+<h3>35.4 Authorship Ethics (ICMJE Criteria)</h3>
+<p>All four must be met for authorship:</p>
+<ol>
+<li><strong>Substantial contributions</strong> to conception/design/data</li>
+<li><strong>Drafting or critically revising</strong> the work</li>
+<li><strong>Final approval</strong> of published version</li>
+<li><strong>Accountability</strong> for all aspects</li>
+</ol>
+
+<p><strong>Violations:</strong> Gift authorship (adding non-contributors), Ghost authorship (omitting real contributors), Coercion authorship (demanding credit without contribution).</p>
+
+<div class="section-divider">End of Section 4</div>
+
+<!-- ============================================================ -->
+<!-- SECTION 5: MODEL ANSWERS -->
+<!-- ============================================================ -->
+
+<h2 id="s5-mar22">36. Model Answers &mdash; March 2022 Paper</h2>
+
+<div class="paper-header">
+<h3>Paper 1: March 2022 End-Semester Assessment</h3>
+<p>UE20CS937 &bull; Section A &bull; 5 marks each</p>
+</div>
+
+<h3>Q1(a): Write notes on different characteristics of research.</h3>
+
+<p><strong>Research</strong> is a systematic, logical, and objective process of investigating problems to discover new knowledge. As defined by C.R. Kothari, research is "a careful investigation or inquiry, especially through search for new facts in any branch of knowledge." Key characteristics:</p>
+
+<ul>
+<li><strong>Systematic:</strong> Follows a definite structured methodology with logically connected phases.</li>
+<li><strong>Logical:</strong> Guided by rules of logical reasoning (inductive + deductive).</li>
+<li><strong>Empirical:</strong> Relies on direct observation or experimentation, not opinion.</li>
+<li><strong>Replicable:</strong> Can be repeated by others to verify findings.</li>
+<li><strong>Objective:</strong> Free from personal bias; based on evidence.</li>
+<li><strong>Generalizable:</strong> Findings can be applied beyond the immediate sample.</li>
+<li><strong>Critical:</strong> Subjects every step to rigorous scrutiny.</li>
+<li><strong>Purposive:</strong> Has a clearly defined purpose or objective.</li>
+</ul>
+
+<h3>Q1(b): Distinguish between 'Fundamental' and 'Applied' research.</h3>
+
+<table>
+<thead><tr><th>Criterion</th><th>Fundamental Research</th><th>Applied Research</th></tr></thead>
+<tbody>
+<tr><td>Purpose</td><td>Expand frontiers of knowledge</td><td>Solve specific practical problems</td></tr>
+<tr><td>Motivation</td><td>Curiosity, intellectual interest</td><td>Practical necessity, utility</td></tr>
+<tr><td>Scope</td><td>Broad, universal</td><td>Narrow, context-specific</td></tr>
+<tr><td>Outcome</td><td>Theories, principles, laws</td><td>Solutions, strategies, recommendations</td></tr>
+<tr><td>Time Horizon</td><td>Long-term</td><td>Short-term</td></tr>
+<tr><td>Setting</td><td>Academic / laboratory</td><td>Field / organizational</td></tr>
+</tbody>
+</table>
+
+<p>The two types are interdependent: fundamental research creates knowledge, applied research translates it into practical solutions.</p>
+
+<h3>Q1(c): Formulate research hypothesis for any one example problem.</h3>
+
+<p><strong>Problem:</strong> The effect of social media usage on academic performance among university students.</p>
+
+<ul>
+<li><strong>H1 (Research Hypothesis):</strong> "There is a significant negative relationship between hours spent on social media per day and GPA of university students."</li>
+<li><strong>H0 (Null Hypothesis):</strong> "There is no significant relationship between hours spent on social media per day and GPA."</li>
+</ul>
+
+<p>This hypothesis is <em>testable</em> (measurable variables), <em>specific</em> (clear IV and DV), <em>directional</em> (negative), <em>falsifiable</em>, and <em>grounded in literature</em>.</p>
+
+<h3>Q1(d): List down the good practices of doing literature surveys.</h3>
+
+<ol>
+<li>Define the scope clearly before beginning</li>
+<li>Use multiple and credible sources (IEEE Xplore, PubMed, Scopus, Google Scholar)</li>
+<li>Employ systematic search strategies with keywords and Boolean operators</li>
+<li>Evaluate sources critically for credibility, methodology, and bias</li>
+<li>Organize and synthesize by themes (not just chronologically)</li>
+<li>Maintain proper records using reference management tools</li>
+<li>Identify research gaps</li>
+<li>Maintain academic integrity (cite properly, avoid plagiarism)</li>
+<li>Stay current with recent publications</li>
+</ol>
+
+<!-- MAY 2025 -->
+<h2 id="s5-may25">37. Model Answers &mdash; May 2025 Paper</h2>
+
+<div class="paper-header">
+<h3>Paper 2: May 2025 End-Semester Assessment</h3>
+<p>UE20CS937 &bull; Section A &bull; 5 marks each</p>
+</div>
+
+<h3>Q1(a): Key stages of the research process and their contribution to study outcomes.</h3>
+
+<p>Seven key stages: (1) Identifying the Research Problem &mdash; defines direction; (2) Review of Literature &mdash; provides theoretical grounding, prevents duplication; (3) Formulating Hypotheses &mdash; gives focus and evaluation criteria; (4) Research Design &mdash; ensures relevant, reliable data; (5) Data Collection &mdash; gathers evidence systematically; (6) Data Analysis &amp; Interpretation &mdash; transforms raw data into meaningful results; (7) Drawing Conclusions &amp; Reporting &mdash; documents and disseminates findings.</p>
+
+<p>Each stage builds upon the previous one. Skipping or poorly executing any stage compromises the entire study.</p>
+
+<h3>Q1(b): How to explain a technical report to a non-technical person?</h3>
+
+<ul>
+<li>Use simple, everyday language (avoid jargon)</li>
+<li>Start with the big picture (purpose and main findings first)</li>
+<li>Use analogies and real-world examples</li>
+<li>Employ visual aids (charts, infographics)</li>
+<li>Focus on implications and impact (what it means for them)</li>
+<li>Structure logically (problem &rarr; approach &rarr; findings &rarr; recommendations)</li>
+<li>Encourage questions and feedback</li>
+<li>Avoid information overload</li>
+</ul>
+
+<h3>Q1(c): Ethical principles researchers should follow.</h3>
+
+<p>Key principles: (1) Informed Consent &mdash; voluntary, informed participation; (2) Confidentiality &amp; Privacy &mdash; protect personal data; (3) Honesty &amp; Integrity &mdash; no fabrication, falsification, or plagiarism; (4) Non-Maleficence &mdash; minimize harm; (5) Beneficence &mdash; produce positive outcomes; (6) Justice &amp; Fairness &mdash; equitable distribution of benefits/burdens; (7) Objectivity &mdash; avoid bias, disclose conflicts of interest.</p>
+
+<p>These collectively ensure credible, trustworthy, and socially responsible research. IRBs and Ethics Committees enforce these standards.</p>
+
+<h3>Q1(d): Define research hypothesis and discuss categories. Distinguish null from alternative.</h3>
+
+<p><strong>Categories:</strong> Simple (one IV &rarr; one DV), Complex (multiple IVs/DVs), Directional (specifies direction), Non-directional (difference exists, direction unspecified), Associative (correlation without causation), Causal (direct cause-and-effect).</p>
+
+<table>
+<thead><tr><th>Aspect</th><th>Null Hypothesis (H0)</th><th>Alternative Hypothesis (H1)</th></tr></thead>
+<tbody>
+<tr><td>Definition</td><td>No significant relationship/difference</td><td>Significant relationship/difference exists</td></tr>
+<tr><td>Purpose</td><td>Default assumption to be tested</td><td>Researcher's actual prediction</td></tr>
+<tr><td>Statistical Role</td><td>What researcher tries to reject</td><td>Accepted when H0 rejected</td></tr>
+<tr><td>Burden of Proof</td><td>Assumed true until evidence says otherwise</td><td>Requires statistical evidence</td></tr>
+</tbody>
+</table>
+
+<!-- JUNE 2025 -->
+<h2 id="s5-jun25">38. Model Answers &mdash; June 2025 Paper</h2>
+
+<div class="paper-header">
+<h3>Paper 3: June 2025 End-Semester Assessment</h3>
+<p>UE20CS937 &bull; Section A &bull; 5 marks each</p>
+</div>
+
+<h3>Q1(a): Main components of a research proposal.</h3>
+
+<p>Nine components: Title, Introduction/Background, Problem Statement, Research Objectives/Questions, Literature Review, Methodology, Hypothesis (if applicable), Timeline &amp; Budget, Expected Outcomes, References. Collectively, they create a logical narrative: background &rarr; gap &rarr; questions &rarr; methodology &rarr; timeline &rarr; expected contribution.</p>
+
+<h3>Q1(b): How does literature review inform research design and methodology selection?</h3>
+
+<p>The literature review: (1) identifies the research gap, (2) establishes theoretical framework, (3) informs variable selection, (4) guides methodological choices (adopt proven methods, avoid failed approaches, identify innovation opportunities), (5) determines sampling strategy, (6) reveals validated instruments, (7) provides benchmarks, (8) prevents duplication.</p>
+
+<h3>Q1(c): Importance of informed consent; how it safeguards rights and contributes to integrity.</h3>
+
+<p><strong>Four elements:</strong> Disclosure (all relevant information), Comprehension (participant understands), Voluntariness (free from coercion), Competence (legal/mental capacity).</p>
+
+<p><strong>Safeguards:</strong> Right to information, right to privacy, right to withdraw, right to safety.</p>
+
+<p><strong>Integrity:</strong> Ethically collected data is more credible; studies without consent face rejection/retraction; well-informed participants provide more honest responses.</p>
+
+<h3>Q1(d): Significance of sample size in hypothesis testing; impact on power, Type I and Type II errors.</h3>
+
+<p><strong>Larger samples:</strong> increase power (1&minus;&beta;), reduce Type II error (&beta;), produce more precise estimates, narrow confidence intervals.</p>
+
+<p><strong>The trade-off:</strong> Decreasing &alpha; reduces Type I error but increases Type II error. Increasing &alpha; does the reverse. The <strong>only way to reduce both simultaneously is to increase sample size</strong>.</p>
+
+<p>Researchers use <strong>power analysis</strong> (G*Power, Cohen's formulas) to determine minimum sample size before conducting a study. An undersized sample wastes resources with inconclusive results; an oversized sample wastes resources unnecessarily.</p>
+
+<div class="section-divider">End of Section 5</div>
+
+<!-- ============================================================ -->
+<!-- QUICK REFERENCE -->
+<!-- ============================================================ -->
+
+<h2 id="quickref">Quick Reference Table</h2>
+
+<table>
+<thead><tr><th>Topic</th><th>Core Concept</th><th>Key Example / Phrase</th></tr></thead>
+<tbody>
+<tr><td>WIIFM</td><td>Lead with business impact</td><td>"Reduce costs from USD 8bn to USD 1bn"</td></tr>
+<tr><td>Curse of Knowledge</td><td>Don't assume audience knows jargon</td><td>Explain in plain, simple terms</td></tr>
+<tr><td>ADISAS</td><td>6 forms of communication</td><td>Argument, Dialogue, Instructions, Summary, Analogy, Story</td></tr>
+<tr><td>Analogy &mdash; Union</td><td>Merge two familiar things</td><td>E-mail = Electronic + Mail</td></tr>
+<tr><td>Analogy &mdash; Addition</td><td>Add to something familiar</td><td>Drive-In = Movie Theatre + Car</td></tr>
+<tr><td>Analogy &mdash; Subtraction</td><td>Remove from something familiar</td><td>Amazon = Bookstore &minus; Physical Store</td></tr>
+<tr><td>Analogy &mdash; Division</td><td>Split and rearrange parts</td><td>Reverse Mortgage</td></tr>
+<tr><td>Story &mdash; Disney</td><td>5-part narrative arc</td><td>Once upon a time... Until finally...</td></tr>
+<tr><td>Story &mdash; PAC</td><td>3-part business narrative</td><td>Problem, Action, Conclusion</td></tr>
+<tr><td>Write Fast Edit Slow</td><td>Hemingway principle</td><td>Separate creation from editing</td></tr>
+<tr><td>SVO Structure</td><td>Subject-Verb-Object for clarity</td><td>Man Bites Dog</td></tr>
+<tr><td>Research Definition</td><td>Re + Search</td><td>Kothari, Woody definitions</td></tr>
+<tr><td>Objectives</td><td>4 types</td><td>Exploratory, Descriptive, Diagnostic, Hypothesis-testing</td></tr>
+<tr><td>Motivation</td><td>D-P-I-S-R mnemonic</td><td>Degree, Problem, Intellectual joy, Service, Respectability</td></tr>
+<tr><td>Methods vs Methodology</td><td>Tools vs. science of tools</td><td>Methods = how; Methodology = why + how</td></tr>
+<tr><td>Hypothesis Types</td><td>H0 vs H1</td><td>Simple/Complex, Directional/Non-directional</td></tr>
+<tr><td>Type I Error</td><td>False positive (&alpha;)</td><td>Rejecting true H0</td></tr>
+<tr><td>Type II Error</td><td>False negative (&beta;)</td><td>Failing to reject false H0</td></tr>
+<tr><td>Statistical Power</td><td>1 &minus; &beta;</td><td>Target: 0.80 (80%)</td></tr>
+<tr><td>Informed Consent</td><td>4 elements</td><td>Disclosure, Comprehension, Voluntariness, Competence</td></tr>
+<tr><td>Abstract Structure</td><td>5 parts</td><td>Objective &rarr; Need &rarr; Novelty &rarr; Method &rarr; Results</td></tr>
+<tr><td>Plagiarism</td><td>5 forms</td><td>Verbatim, Paraphrasing, Mosaic, Idea, Figure/Data</td></tr>
+<tr><td>ICMJE Authorship</td><td>4 criteria</td><td>Contribution + Drafting + Approval + Accountability</td></tr>
+<tr><td>Journal Hierarchy</td><td>Quality tiers</td><td>Google Scholar &lt; UGC-CARE &lt; Scopus &lt; WoS &lt; SCI</td></tr>
+<tr><td>Impact Factor</td><td>2-year citation average</td><td>Citations(N) / Articles(N&minus;1, N&minus;2)</td></tr>
+</tbody>
+</table>
+
+<br><br>
+<p style="text-align:center; color:var(--muted); font-size:0.85rem; font-family:'Helvetica Neue',Arial,sans-serif;">
+  Study guide compiled from BAC lecture decks, RM lecture deck, Kothari (Research Methodology),<br>
+  Pandey (Research Methodology), and past ESA papers (March 2022, May 2025, June 2025).<br>
+  PES University &bull; UE20CS937 &bull; M.Tech DSML
+</p>
+
+</main>
+
+<a href="#top" class="back-to-top" id="backToTop">&uarr;</a>
+
+<script>
+// Back to top button visibility
+window.addEventListener('scroll', () => {
+  const btn = document.getElementById('backToTop');
+  btn.classList.toggle('visible', window.scrollY > 600);
+});
+
+// Close sidebar on mobile when link clicked
+document.querySelectorAll('.sidebar a').forEach(link => {
+  link.addEventListener('click', () => {
+    if (window.innerWidth <= 960) {
+      document.querySelector('.sidebar').classList.remove('open');
+    }
+  });
+});
+</script>
+
+</body>
+</html>
